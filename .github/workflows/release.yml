@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - release
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build_package
+
+      # package.js names the zip redheader-{date}-{month}-{year}.zip, so the tag
+      # is derived from that name to guarantee the two always match.
+      - name: Determine tag
+        id: tag
+        run: |
+          shopt -s nullglob
+          zips=(redheader-*.zip)
+          if [ "${#zips[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one redheader-*.zip, found ${#zips[@]}"
+            exit 1
+          fi
+          zip="${zips[0]}"
+          stamp="${zip#redheader-}"
+          stamp="${stamp%.zip}"
+          tag="release-${stamp}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null; then
+            echo "::error::Tag ${tag} already exists. Only one release per day is supported; delete the existing tag and release first to re-run."
+            exit 1
+          fi
+          echo "zip=${zip}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          ZIP: ${{ steps.tag.outputs.zip }}
+        run: |
+          gh release create "$TAG" "$ZIP" \
+            --target "$GITHUB_SHA" \
+            --title "$TAG" \
+            --generate-notes

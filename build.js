@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const watch = process.argv.includes("--watch");
+const isRelease = process.argv.includes("--release");
 const outdir = path.join(__dirname, "dist");
 const srcdir = path.join(__dirname, "src");
 const iconsdir = path.join(__dirname, "icons");
@@ -29,7 +30,8 @@ const buildOptions = {
   outdir,
   target: "chrome110",
   format: "iife", // self-contained scripts; no "type": "module" needed in manifest
-  sourcemap: true,
+  sourcemap: !isRelease,
+  minify: isRelease,
   logLevel: "info",
 };
 
