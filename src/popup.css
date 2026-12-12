@@ -129,7 +129,14 @@ ul#rule-list li {
 
 .note {
   font-size: 10px;
-  color:light-dark(#555, #c8c6c6);
+  color: light-dark(#555, #c8c6c6);
+  margin-top: 12px;
+  line-height: 1.4;
+}
+
+.donate {
+  font-size: 10px;
+  color: light-dark(#555, #c8c6c6);
   margin-top: 12px;
   line-height: 1.4;
 }

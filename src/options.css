@@ -10,3 +10,7 @@ ul#rule-list {
   max-height: none;
   overflow-y: visible;
 }
+
+.donate {
+  font-size: 12px;
+}
