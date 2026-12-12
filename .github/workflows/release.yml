@@ -27,7 +27,7 @@ jobs:
 
       - run: npm run build_package
 
-      # package.js names the zip redheader-{date}-{month}-{year}.zip, so the tag
+      # package.js names the zip redheader-{version}.zip, so the tag
       # is derived from that name to guarantee the two always match.
       - name: Determine tag
         id: tag
@@ -43,7 +43,7 @@ jobs:
           stamp="${stamp%.zip}"
           tag="release-${stamp}"
           if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null; then
-            echo "::error::Tag ${tag} already exists. Only one release per day is supported; delete the existing tag and release first to re-run."
+            echo "::error::Tag ${tag} already exists. Bump version in manifest.json to create a new release"
             exit 1
           fi
           echo "zip=${zip}" >> "$GITHUB_OUTPUT"

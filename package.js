@@ -8,8 +8,8 @@ if (!fs.existsSync(path.join(__dirname, "dist"))) {
 }
 
 const archive = new archiver.ZipArchive();
-const date = new Date();
-const output = fs.createWriteStream(path.join(__dirname, `redheader-${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}.zip`));
+const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "dist", "manifest.json"), "utf-8"));
+const output = fs.createWriteStream(path.join(__dirname, `redheader-${manifest.version}.zip`));
 
 output.on("close", () => {
   console.log("created archive");
@@ -29,5 +29,5 @@ archive.on("error", (err) => {
 });
 
 archive.pipe(output);
-archive.directory("dist", false);
+archive.directory(path.join(__dirname, "dist"), false);
 archive.finalize();

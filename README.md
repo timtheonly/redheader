@@ -41,7 +41,7 @@ src/
   options.css         All rules page overrides (full-width layout)
 icons/                Toolbar icons
 build.js              esbuild bundler script -> outputs to dist/
-package.js            Zips dist/ into redheader.zip
+package.js            Zips dist/ into redheader-{version}.zip
 tsconfig.json         TypeScript compiler config
 ```
 
@@ -82,7 +82,7 @@ Other scripts:
 |-------------------------|-----------------------------------------------|
 | `npm run watch`         | Build, then rebuild `dist/` on every change to `src/` or `icons/` (no type-check) |
 | `npm run typecheck`     | Type-check only, no build                     |
-| `npm run package`       | Zip an existing `dist/` into `redheader.zip`  |
+| `npm run package`       | Zip an existing `dist/` into `redheader-{version}.zip`  |
 | `npm run build_package` | Build, then package                           |
 
 ## Load into Chrome
